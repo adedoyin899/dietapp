@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(break)",
+      "Bash(curl -s http://localhost:5173/)",
+      "Bash(npm view *)",
+      "Bash(npm uninstall *)",
+      "Skill(dataviz)",
+      "Skill(dataviz:*)",
+      "Bash(node scripts/validate_palette.js \"#2F7D4A,#F97316,#2563EB\" --mode light --surface \"#FFFFFF\")",
+      "Bash(node scripts/validate_palette.js \"#4ADE80,#FB923C,#60A5FA\" --mode dark --surface \"#1F2937\")",
+      "Bash(node scripts/validate_palette.js \"#22C55E,#F97316,#3B82F6\" --mode dark --surface \"#1F2937\")",
+      "Bash(node scripts/validate_palette.js \"#16A34A,#EA580C,#3B82F6\" --mode dark --surface \"#1F2937\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/profile)",
+      "Bash(npx vitest *)"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Foodizo semantic tokens — the single source of truth for every component.
+ * Light values live on :root; dark values apply under the `.dark` class
+ * (set on <html> by the theme system; a nested `.dark` wrapper also works
+ * for previews because the variables cascade).
+ *
+ * Components must reference these tokens (via the Tailwind mappings in
+ * tailwind.config.ts) and never hard-code hex values.
+ */
+@layer base {
+  /* `.light` lets a subtree force light tokens (e.g. theme previews). */
+  :root,
+  .light {
+    /* ------------------------------ LIGHT ------------------------------ */
+    /* WCAG 2.2 AA self-check (4.5:1 normal text, 3:1 large text/UI):
+     *   --text        on --bg                ≈ 13.9:1  ✅
+     *   --text        on --surface           ≈ 14.7:1  ✅
+     *   --text        on --surface-secondary ≈ 13.1:1  ✅
+     *   --text-muted  on --bg                ≈  7.2:1  ✅
+     *   --text-muted  on --surface           ≈  7.6:1  ✅
+     *   --primary-fg  on --primary           ≈  5.1:1  ✅
+     *   --primary (as text) on --bg          ≈  4.7:1  ✅
+     *   --accent-fg   on --accent            ≈  6.3:1  ✅  (white on accent is ~2.8:1 ✖ — hence the dark accent-fg)
+     *   --success-fg  on --success           ≈  3.1:1  ⚠️ large text / UI (3:1) only — never small white text on success fills
+     *   --warning-fg  on --warning           ≈  6.9:1  ✅
+     *   --danger-fg   on --danger            ≈  4.8:1  ✅
+     *   --focus       vs --bg                ≈  4.8:1  ✅  (non-text, needs 3:1)
+     */
+    --bg: #FAF7F0;
+    --surface: #FFFFFF;
+    --surface-secondary: #F3F1EA;
+
+    --text: #1F2937;
+    --text-muted: #4B5563;
+
+    --primary: #2F7D4A;
+    --primary-hover: #25653C;
+    --primary-fg: #FFFFFF;
+
+    --accent: #F97316;
+    --accent-hover: #EA580C;
+    --accent-fg: #111827; /* extension: PRD defines no accent-fg; dark ink passes AA on Tangerine */
+
+    --success: #65A30D;
+    --success-fg: #FFFFFF;
+
+    --warning: #FBBF24;
+    --warning-fg: #1F2937;
+
+    --danger: #DC2626;
+    --danger-fg: #FFFFFF;
+
+    --border: #E5E7EB;
+    --divider: #F3F4F6;
+
+    --focus: #2563EB;
+
+    --overlay: rgb(17 24 39 / 0.55); /* extension: modal backdrop scrim */
+
+    /* Chart categorical slots (fixed order, never cycled). Validated with the
+     * dataviz palette checker against --surface: CVD ΔE ≥ 9.5, contrast note:
+     * --chart-2 is 2.8:1 vs white → charts must carry direct labels + legend. */
+    --chart-1: #2F7D4A;
+    --chart-2: #F97316;
+    --chart-3: #2563EB;
+  }
+
+  .dark {
+    /* ------------------------------ DARK ------------------------------- */
+    /* WCAG 2.2 AA self-check:
+     *   --text        on --bg                ≈ 16.8:1  ✅
+     *   --text        on --surface           ≈ 10.9:1  ✅
+     *   --text-muted  on --bg                ≈ 12.0:1  ✅
+     *   --text-muted  on --surface           ≈  7.8:1  ✅
+     *   --primary-fg  on --primary           ≈  8.6:1  ✅
+     *   --primary (as text) on --bg          ≈ 10.2:1  ✅
+     *   --accent-fg   on --accent            ≈  7.8:1  ✅
+     *   --success-fg  on --success           ≈  7.6:1  ✅
+     *   --warning-fg  on --warning           ≈ 10.6:1  ✅
+     *   --danger-fg   on --danger            ≈  6.4:1  ✅
+     *   --focus       vs --bg                ≈  7.0:1  ✅  (non-text, needs 3:1)
+     */
+    --bg: #111827;
+    --surface: #1F2937;
+    --surface-secondary: #374151;
+
+    --text: #F9FAFB;
+    --text-muted: #D1D5DB;
+
+    --primary: #4ADE80;
+    --primary-hover: #22C55E;
+    --primary-fg: #052E16;
+
+    --accent: #FB923C;
+    --accent-hover: #F97316;
+    --accent-fg: #111827;
+
+    --success: #84CC16;
+    --success-fg: #052E16;
+
+    --warning: #FBBF24;
+    --warning-fg: #111827;
+
+    --danger: #F87171;
+    --danger-fg: #111827;
+
+    --border: #374151;
+    --divider: #4B5563;
+
+    --focus: #60A5FA;
+
+    --overlay: rgb(0 0 0 / 0.65);
+
+    /* Dark chart steps are SELECTED (deeper than the dark UI tokens, which are
+     * tuned for text): validated vs --surface #1F2937 — L band 0.48–0.67 ✓,
+     * contrast ≥3:1 ✓, deutan ΔE 6.9 (floor band → requires the direct labels
+     * + 2px segment gaps the charts ship with). */
+    --chart-1: #16A34A;
+    --chart-2: #EA580C;
+    --chart-3: #3B82F6;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-bg font-sans text-text;
+    line-height: 1.5; /* PRD: comfortable 140–160% */
+  }
+
+  /*
+   * Visible keyboard focus everywhere, in both themes.
+   * outline (not box-shadow) so it renders on any background and
+   * survives `overflow: hidden` ancestors.
+   */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Entrance motion for modals/toasts — 200ms ease-out, no overshoot. */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Restrained motion; the reduce query neutralizes all of it. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
